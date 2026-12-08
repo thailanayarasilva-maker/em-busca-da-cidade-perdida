@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Em busca da cidade perdida</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topo">
+      <p class="etiqueta">UMA AVENTURA INTERATIVA</p>
+      <h1>Em busca da cidade perdida</h1>
+      <p class="subtitulo">Uma carta misteriosa, duas pistas e uma cidade que desapareceu dos mapas.</p>
+    </header>
+
+    <section class="cartao">
+      <img id="imagem-cenario" src="img/biblioteca.svg" alt="Biblioteca antiga com uma carta misteriosa">
+      <div class="conteudo">
+        <p class="progresso" id="progresso">ETAPA 1</p>
+
+        <div class="passo ativo" id="passo-0">
+          <h2>A carta misteriosa</h2>
+          <p>Enquanto organiza alguns livros na biblioteca da escola, você encontra uma carta escondida dentro de um atlas antigo. Ela fala sobre uma cidade perdida e diz que a primeira pista está no Brasil.</p>
+          <p>O papel está rasgado, mas dois nomes ainda podem ser lidos:</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="1" data-regiao="rio">Rio de Janeiro</button>
+            <button class="btn-proximo" data-proximo="2" data-regiao="pernambuco">Pernambuco</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-1">
+          <h2>O caminho do Rio de Janeiro</h2>
+          <p>Você chega ao Rio de Janeiro. No alto do Pico da Tijuca, uma marca desenhada na carta parece combinar com uma pedra coberta de musgo.</p>
+          <p>O que você faz?</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="3" data-pista="estrela">Procurar a marca no topo do pico</button>
+            <button class="btn-proximo" data-proximo="4">Desistir e voltar para casa</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-2">
+          <h2>O caminho de Pernambuco</h2>
+          <p>Em Olinda, você encontra construções antigas e ruas de pedra. A carta menciona um símbolo escondido em um lugar histórico.</p>
+          <p>Qual será sua próxima parada?</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="5" data-pista="simbolo">Investigar as igrejas antigas</button>
+            <button class="btn-proximo" data-proximo="6" data-pista="concha">Explorar as praias próximas</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-3">
+          <h2>A pista no Pico da Tijuca</h2>
+          <p>Debaixo da pedra, você encontra um pequeno desenho de estrela e uma frase: “A próxima resposta está onde o passado permanece”. Você guarda a pista e decide continuar a investigação.</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="7">Seguir para a próxima etapa</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-4">
+          <h2>Uma pausa na aventura</h2>
+          <p>Você volta para casa, mas a carta continua despertando sua curiosidade. Talvez seja melhor tentar novamente e seguir uma das pistas.</p>
+          <div class="botoes">
+            <button class="btn-reiniciar">Recomeçar a aventura</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-5">
+          <h2>O segredo das igrejas</h2>
+          <p>Em uma construção histórica, você encontra um símbolo parecido com o desenho da carta. Atrás de uma placa antiga há um pedaço de mapa com uma estrela marcada.</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="7">Guardar o mapa e continuar</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-6">
+          <h2>O mistério na praia</h2>
+          <p>Na areia, perto das rochas, você encontra uma concha com riscos curiosos. Ela parece importante, mas não revela o caminho completo. Você decide continuar procurando.</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="7">Levar a concha e continuar</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-7">
+          <h2>O mapa aponta para o Amazonas</h2>
+          <p>Ao juntar as anotações, você percebe que todas apontam para a Floresta Amazônica. A carta avisa que a entrada da cidade só aparece para quem observa a natureza com atenção.</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="8">Partir para a Amazônia</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-8">
+          <h2>A floresta guarda a resposta</h2>
+          <p>Depois de uma longa caminhada por uma trilha segura, você encontra três pedras com símbolos. A carta traz uma combinação: estrela, símbolo antigo e estrela novamente. Você reconhece a sequência e toca nas pedras na ordem indicada.</p>
+          <div class="botoes">
+            <button class="btn-proximo" data-proximo="9" data-segredo="true">⭐ ✧ ⭐ — revelar a passagem</button>
+            <button class="btn-proximo" data-proximo="10">Tentar outra combinação</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-9">
+          <h2>A cidade perdida!</h2>
+          <p>As pedras começam a brilhar e uma passagem se abre entre as árvores. Do outro lado, surge uma cidade antiga, cheia de jardins, construções de pedra e rios cristalinos.</p>
+          <p>Você encontrou a cidade perdida! A combinação correta revelou o segredo que estava escondido na carta desde o começo.</p>
+          <div class="botoes">
+            <button class="btn-reiniciar">Jogar novamente</button>
+          </div>
+        </div>
+
+        <div class="passo" id="passo-10">
+          <h2>A passagem continua fechada</h2>
+          <p>As pedras não reagem. A combinação não está correta. Observe a dica da carta: estrela, símbolo antigo e estrela.</p>
+          <div class="botoes">
+            <button class="btn-voltar" data-voltar="8">Voltar e tentar de novo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>Projeto de aventura desenvolvido com HTML, CSS e JavaScript.</footer>
+  </main>
+</body>
+</html>
