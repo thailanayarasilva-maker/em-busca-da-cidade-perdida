@@ -1,43 +1,51 @@
-const passos = document.querySelectorAll('.passo');
-const imagemCenario = document.querySelector('#imagem-cenario');
-const progresso = document.querySelector('#progresso');
+const telaInicial = document.getElementById("tela-inicial");
+const historia = document.getElementById("historia");
+const texto = document.getElementById("texto");
+const botoes = document.getElementById("botoes");
 
-const imagens = {
-  0: 'img/biblioteca.svg',
-  1: 'img/rio.svg',
-  2: 'img/pernambuco.svg',
-  3: 'img/rio.svg',
-  4: 'img/biblioteca.svg',
-  5: 'img/pernambuco.svg',
-  6: 'img/pernambuco.svg',
-  7: 'img/mapa.svg',
-  8: 'img/floresta.svg',
-  9: 'img/cidade.svg',
-  10: 'img/floresta.svg'
-};
-
-function mostrarPasso(numero) {
-  passos.forEach((passo) => passo.classList.remove('ativo'));
-  const proximoPasso = document.querySelector(`#passo-${numero}`);
-  if (proximoPasso) {
-    proximoPasso.classList.add('ativo');
-    imagemCenario.src = imagens[numero];
-    progresso.textContent = `ETAPA ${Number(numero) + 1}`;
-    document.title = `${proximoPasso.querySelector('h2').textContent} | Em busca da cidade perdida`;
-  }
+function iniciarAventura() {
+    telaInicial.classList.add("esconder");
+    historia.classList.remove("esconder");
+    mostrarHistoria(1);
 }
 
-document.querySelectorAll('.btn-proximo').forEach((botao) => {
-  botao.addEventListener('click', () => {
-    const destino = botao.dataset.proximo;
-    mostrarPasso(destino);
-  });
-});
+function mostrarHistoria(etapa) {
+    botoes.innerHTML = "";
 
-document.querySelectorAll('.btn-voltar').forEach((botao) => {
-  botao.addEventListener('click', () => mostrarPasso(botao.dataset.voltar));
-});
+    if (etapa === 1) {
+        texto.innerText = "Você encontra dois caminhos na floresta. Qual deseja seguir?";
+        criarBotao("Seguir pelo rio", 2);
+        criarBotao("Entrar na caverna", 3);
+    }
 
-document.querySelectorAll('.btn-reiniciar').forEach((botao) => {
-  botao.addEventListener('click', () => mostrarPasso(0));
-});
+    else if (etapa === 2) {
+        texto.innerText = "Você segue o rio e encontra uma ponte antiga. Debaixo dela existe uma chave dourada!";
+        criarBotao("Pegar a chave", 4);
+        criarBotao("Voltar para a floresta", 1);
+    }
+
+    else if (etapa === 3) {
+        texto.innerText = "Dentro da caverna você encontra uma porta misteriosa com um símbolo de sol.";
+        criarBotao("Abrir a porta", 5);
+        criarBotao("Voltar", 1);
+    }
+
+    else if (etapa === 4) {
+        texto.innerText = "Com a chave dourada, você encontra um portão escondido. Você conseguiu chegar à Cidade Perdida!";
+        criarBotao("Jogar novamente", 1);
+    }
+
+    else if (etapa === 5) {
+        texto.innerText = "A porta se abre e revela um caminho secreto até a Cidade Perdida! Você venceu a aventura!";
+        criarBotao("Jogar novamente", 1);
+    }
+}
+
+function criarBotao(nome, etapa) {
+    const botao = document.createElement("button");
+    botao.innerText = nome;
+    botao.onclick = function() {
+        mostrarHistoria(etapa);
+    };
+    botoes.appendChild(botao);
+}
