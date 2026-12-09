@@ -1,11 +1,13 @@
-* {
+* * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: linear-gradient(135deg, #071b24, #164b45);
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969") center/cover no-repeat;
     color: white;
     font-family: Arial, sans-serif;
     min-height: 100vh;
@@ -16,19 +18,21 @@ body {
 }
 
 .caixa-principal {
-    background: #ffffff;
-    color: #183b36;
+    background: rgba(91, 54, 30, 0.94);
+    color: #fff3dc;
     width: 100%;
     max-width: 650px;
     padding: 40px;
-    border-radius: 18px;
+    border-radius: 22px;
     text-align: center;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    border: 2px solid #c69b62;
 }
 
 h1 {
-    color: #176b55;
+    color: #f5d49a;
     margin-bottom: 25px;
+    font-size: 32px;
 }
 
 p {
@@ -38,18 +42,20 @@ p {
 }
 
 button {
-    background: #218c70;
+    background: #bd8745;
     color: white;
     border: none;
     padding: 14px 22px;
     margin: 8px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 16px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
-    background: #145c49;
+    background: #8b5a2b;
+    transform: scale(1.05);
 }
 
 .esconder {
